@@ -7,7 +7,16 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-installer
 
 # truenas-installer
 
-Debian Installer for TrueNAS
+Golden Gate is an independent public fork of the TrueNAS installer source.
+It is not affiliated with, endorsed by, or supported by iXsystems or the
+official TrueNAS project. Upstream names identify source provenance. Any
+inherited TrueNAS or iXsystems branding in the source or installer is
+temporary and pending removal; it does not indicate an association with
+either organization.
+
+The Golden Gate candidate installer has not yet passed isolated boot
+qualification. Its source locks and build instructions are in the
+[Golden Gate build repository](https://github.com/pi0n00r/truenas-scale-build/tree/release/golden-gate-25.04.2.6-1).
 
 ## Golden Gate installation choice
 
