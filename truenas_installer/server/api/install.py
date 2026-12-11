@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=BSD-3-Clause
+# AI-NOTICE:Project=truenas-installer
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-installer
+
 import asyncio
 import errno
 import functools
@@ -7,6 +12,7 @@ from aiohttp_rpc.protocol import JsonRpcRequest
 from truenas_installer.disks import list_disks
 from truenas_installer.exception import InstallError
 from truenas_installer.install import install as install_
+from truenas_installer.profile import installation_sql
 from truenas_installer.serial import serial_sql
 from truenas_installer.server.error import Error
 from truenas_installer.server.method import method
@@ -28,6 +34,7 @@ __all__ = ["install"]
             "items": {"type": "string"},
         },
         "set_pmbr": {"type": "boolean"},
+        "optimize_for_nextcloud": {"type": "boolean"},
         "authentication": {
             "type": ["object", "null"],
             "required": ["username", "password"],
@@ -100,7 +107,7 @@ async def install(context, params):
             params["set_pmbr"],
             params["authentication"],
             params.get("post_install", None),
-            await serial_sql(),
+            installation_sql(await serial_sql(), optimize_for_nextcloud=params.get("optimize_for_nextcloud", False)),
             functools.partial(callback, context.server),
         )
     except InstallError as e:

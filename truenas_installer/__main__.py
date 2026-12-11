@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=BSD-3-Clause
+# AI-NOTICE:Project=truenas-installer
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-installer
+
 import argparse
 import asyncio
 import json
@@ -16,7 +21,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--doc", action="store_true")
     parser.add_argument("--server", action="store_true")
+    parser.add_argument("--nextcloud", action="store_true", help="Select the Nextcloud SSH profile for console installs")
     args = parser.parse_args()
+    if args.nextcloud and (args.server or args.doc):
+        parser.error("--nextcloud is only valid for console installs")
 
     with open("/etc/version") as f:
         version = f.read().strip()
@@ -44,7 +52,7 @@ def main():
         web.run_app(app, port=80)
     else:
         loop = asyncio.get_event_loop()
-        loop.create_task(InstallerMenu(installer).run())
+        loop.create_task(InstallerMenu(installer, nextcloud=args.nextcloud).run())
         loop.run_forever()
 
 

@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=BSD-3-Clause
+# AI-NOTICE:Project=truenas-installer
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-installer
+
 import asyncio
 import os
 import sys
@@ -8,12 +13,14 @@ from .dialog import dialog_checklist, dialog_menu, dialog_msgbox, dialog_passwor
 from .disks import Disk, list_disks
 from .exception import InstallError
 from .install import install
+from .profile import installation_sql
 from .serial import serial_sql
 
 
 class InstallerMenu:
-    def __init__(self, installer):
+    def __init__(self, installer, *, nextcloud=False):
         self.installer = installer
+        self.nextcloud = nextcloud
 
     async def run(self):
         await self._main_menu()
@@ -131,8 +138,18 @@ class InstallerMenu:
                 ),
             )
 
+        optimize_for_nextcloud = self.nextcloud or await dialog_yesno(
+            "Optimize for Nextcloud",
+            (
+                "Use this option when Nextcloud owns shared home directories, causing OpenSSH to reject "
+                "authorized keys under its normal StrictModes ownership checks. This disables those checks "
+                "for SSH authentication. It does not change NFS settings. Enable only for this layout?"
+            ),
+            default_no=True,
+        )
+
         # If the installer was booted with serial mode enabled, we should save these values to the installed system
-        sql = await serial_sql()
+        sql = installation_sql(await serial_sql(), optimize_for_nextcloud=optimize_for_nextcloud)
 
         try:
             await install(

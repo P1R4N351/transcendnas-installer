@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=BSD-3-Clause
+# AI-NOTICE:Project=truenas-installer
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-installer
+
 import os
 
 import textwrap
@@ -125,10 +130,11 @@ async def dialog_password(title):
                 return passwords[0]
 
 
-async def dialog_yesno(title, text) -> bool:
+async def dialog_yesno(title, text, *, default_no=False) -> bool:
     result = await dialog([
         "--clear",
         "--title", title,
+        *(["--defaultno"] if default_no else []),
         "--yesno", text,
         "13", "74",
     ])
