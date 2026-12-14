@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=BSD-3-Clause
+# AI-NOTICE:Project=truenas-installer
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-installer
+
 import asyncio
 import json
 import os
@@ -122,7 +127,7 @@ async def create_boot_pool(devices):
 
 async def run_installer(disks, authentication, post_install, sql, callback):
     with tempfile.TemporaryDirectory() as src:
-        await run(["mount", "/cdrom/TrueNAS-SCALE.update", src, "-t", "squashfs", "-o", "loop"])
+        await run(["mount", "/cdrom/genasis.update", src, "-t", "squashfs", "-o", "loop"])
         try:
             params = {
                 "authentication_method": authentication,
