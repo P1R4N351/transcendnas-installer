@@ -37,3 +37,12 @@ created. An existing nonempty SSH auxiliary setting is left intact.
 
 NFS defaults are part of the Golden Gate middleware payload and do not depend
 on this installer choice. The choice does not alter NFS configuration.
+
+## License scope
+
+The inherited installer keeps its upstream notices in
+[debian/copyright](debian/copyright). The separately authored Nextcloud profile
+in `truenas_installer/profile.py` and its test in `tests/test_profile.py` are
+AGPL-3.0-or-later. Their full license text is in
+[LICENSES/AGPL-3.0.txt](LICENSES/AGPL-3.0.txt); the Debian copyright file
+records the file-specific exception to its inherited BSD notice.
