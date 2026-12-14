@@ -29,19 +29,19 @@ class InstallerMenu:
         await dialog_menu(
             f"{self.installer.vendor} {self.installer.version} Console Setup",
             {
-                "Install/Upgrade": self._install_upgrade,
+                "Install (erases selected disk)": self._install,
                 "Shell": self._shell,
                 "Reboot System": self._reboot,
                 "Shutdown System": self._shutdown,
             }
         )
 
-    async def _install_upgrade(self):
+    async def _install(self):
         while True:
-            await self._install_upgrade_internal()
+            await self._install_internal()
             await self._main_menu()
 
-    async def _install_upgrade_internal(self):
+    async def _install_internal(self):
         disks = await list_disks()
         vendor = self.installer.vendor
 
@@ -104,7 +104,10 @@ class InstallerMenu:
         text = "\n".join([
             "WARNING:",
             f"- This erases ALL partitions and data on {', '.join(sorted(wipe_disks + destination_disks))}.",
+            "- An existing system configuration on the selected disk will not be preserved.",
             f"- {', '.join(destination_disks)} will be unavailable for use in storage pools.",
+            "",
+            "For an in-place upgrade, boot the existing system and apply a matching .update file.",
             "",
             "NOTE:",
             "- Installing on SATA, SAS, or NVMe flash media is recommended.",
