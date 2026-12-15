@@ -91,12 +91,12 @@ class InstallerMenu:
                 # The presence of multiple `boot-pool` disks with different guids leads to boot pool import error
                 text = "\n".join([
                     f"Disk(s) {', '.join(wipe_disks)} contain existing TrueNAS boot pool, but they were not "
-                    f"selected for TrueNAS installation. This configuration will not work unless these disks "
+                    f"selected for {self.installer.vendor} installation. This configuration will not work unless these disks "
                     "are erased.",
                     "",
                     f"Proceed with erasing {', '.join(wipe_disks)}?"
                 ])
-                if not await dialog_yesno("TrueNAS Installation", text):
+                if not await dialog_yesno(f"{self.installer.vendor} Installation", text):
                     continue
 
             break

@@ -29,10 +29,10 @@ def main():
     with open("/etc/version") as f:
         version = f.read().strip()
 
-    vendor = "TrueNAS"
+    vendor = "geNASis"
     try:
         with open("/data/.vendor") as f:
-            vendor = json.loads(f.read()).get("name", "TrueNAS")
+            vendor = json.loads(f.read()).get("name", "geNASis")
     except Exception:
         pass
 
