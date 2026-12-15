@@ -1,4 +1,5 @@
 # AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 # AI-NOTICE:License=BSD-3-Clause
 # AI-NOTICE:Project=truenas-installer
 # AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-installer
