@@ -16,4 +16,8 @@ def installation_sql(serial_sql: str, *, optimize_for_nextcloud: bool = False) -
         "UPDATE services_ssh SET ssh_options = 'StrictModes no' "
         "WHERE id = 1 AND trim(ssh_options) = '';"
     )
-    return f"{serial_sql}\n{nextcloud_sql}" if serial_sql else nextcloud_sql
+    profile_sql = (
+        "INSERT OR IGNORE INTO system_keyvalue (key, value) "
+        "VALUES ('genasis:nextcloud_profile', 'true');"
+    )
+    return '\n'.join(part for part in (serial_sql, nextcloud_sql, profile_sql) if part)

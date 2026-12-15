@@ -16,7 +16,11 @@ fresh installation. Its default answer is **No**. Select **Yes** only when
 Nextcloud ownership of shared home directories prevents OpenSSH from accepting
 authorized keys under its normal StrictModes ownership checks. This choice
 sets the installed SSH auxiliary option to `StrictModes no`; it does not start
-the SSH service or change password authentication.
+the SSH service or change password authentication. It also records the opt-in
+profile so local pull rsync tasks targeting an exact NFSv4 dataset root can
+change that dataset from `aclmode=RESTRICTED` to `PASSTHROUGH` before syncing.
+This keeps named ACL entries while allowing rsync to set required mode bits.
+Other datasets and push tasks are unaffected.
 
 Starting the console installer with `--nextcloud` selects this option without
 showing the question. The switch is not accepted with `--server` or `--doc`.
