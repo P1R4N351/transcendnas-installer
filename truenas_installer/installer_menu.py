@@ -146,7 +146,7 @@ class InstallerMenu:
             (
                 "Use this option when Nextcloud owns shared home directories, causing OpenSSH to reject "
                 "authorized keys under its normal StrictModes ownership checks. This disables those checks "
-                "for SSH authentication. It does not change NFS settings. Enable only for this layout?"
+                "for SSH authentication. It also enables an ACL compatibility preflight for local pull rsync tasks. It does not change NFS settings. Enable only for this layout?"
             ),
             default_no=True,
         )
