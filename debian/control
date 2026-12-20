@@ -33,4 +33,4 @@ Depends: ${misc:Depends},
          squashfs-tools,
          util-linux
 Description: geNASis Installer
- TrueNAS Installer
+ geNASis Installer
