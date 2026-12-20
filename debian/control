@@ -32,5 +32,5 @@ Depends: ${misc:Depends},
          setserial,
          squashfs-tools,
          util-linux
-Description: TrueNAS Installer
+Description: geNASis Installer
  TrueNAS Installer
