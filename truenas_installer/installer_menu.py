@@ -124,7 +124,7 @@ class InstallerMenu:
             authentication_method = await dialog_menu(
                 "Web UI Authentication Method",
                 {
-                    "Administrative user (truenas_admin)": self._authentication_truenas_admin,
+                    "Administrative user (genasis_admin)": self._authentication_genasis_admin,
                     "Configure using Web UI": self._authentication_webui,
                 }
             )
@@ -180,6 +180,12 @@ class InstallerMenu:
     def _select_disks(self, disks: list[Disk], disks_names: list[str]):
         disks_dict = {disk.name: disk for disk in disks}
         return [disks_dict[disk_name] for disk_name in disks_names]
+
+    async def _authentication_genasis_admin(self):
+        return await self._authentication_password(
+            "genasis_admin",
+            "Enter your \"genasis_admin\" user password. Root password login will be disabled.",
+        )
 
     async def _authentication_truenas_admin(self):
         return await self._authentication_password(

@@ -42,7 +42,7 @@ __all__ = ["install"]
             "properties": {
                 "username": {
                     "type": "string",
-                    "enum": ["truenas_admin", "root"],
+                    "enum": ["genasis_admin", "truenas_admin", "root"],
                 },
                 "password": {
                     "type": "string",
