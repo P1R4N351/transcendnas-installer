@@ -7,7 +7,7 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-installer
 
 # truenas-installer
 
-Debian Installer for TrueNAS
+Debian installer for TranscendNAS
 
 ## Golden Gate installation choice
 
